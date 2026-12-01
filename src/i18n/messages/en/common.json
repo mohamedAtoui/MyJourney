@@ -2,7 +2,7 @@
   "sections": {
     "about": "About",
     "selectedProjects": "Selected Projects",
-    "checkOutLatestWork": "Check out my latest work",
+    "checkOutLatestWork": "Agents, evaluation and reliable tools",
     "research": "Research",
     "viewFullPublications": "View the full list of my publications on",
     "skills": "Skills",
@@ -12,7 +12,7 @@
     "academicServices": "Academic Services",
     "work": {
       "title": "Work",
-      "tagline": "A collection of projects I've built.",
+      "tagline": "Selected projects, research experiments and learning builds. Each write-up explains what works and what was measured.",
       "allCategories": "All",
       "technologies": "Technologies",
       "gallery": "Gallery",
@@ -41,7 +41,9 @@
     "askQuestions": "Ask questions",
     "exploreCollaboration": "Explore collaboration opportunities",
     "coffeeChat": "15-minute coffee chat",
-    "schedule": "Schedule"
+    "schedule": "Schedule",
+    "viewAllProjects": "View all projects",
+    "visitOrganisation": "Visit {title}"
   },
   "showAll": "Show All",
   "navbar": {

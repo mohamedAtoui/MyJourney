@@ -41,6 +41,80 @@
   "projects": {
     "items": [
       {
+        "title": "JudgeAudit",
+        "slug": "llm-judge-audit",
+        "categories": ["IA", "Recherche"],
+        "href": "https://github.com/mohamedAtoui/llm-judge-audit",
+        "dates": "2026",
+        "active": false,
+        "description": "Toolkit Python pour évaluer les juges LLM. Six expériences sauvegardées sur 150 paires JudgeBench révèlent des biais liés à l’ordre des réponses.",
+        "longDescription": "J’ai développé le chargement des données, les tests contrôlés, l’analyse des réponses et les rapports. Les scores distinguent tous les exemples des seules réponses valides, avec les verdicts bruts, les prompts et les identifiants.\n\nPour Ministral-8B, 91 verdicts sur 150 étaient corrects au départ, mais seulement 18 paires sur 150 étaient correctes dans les deux ordres. Ce sont des résultats historiques sur un petit échantillon ; les révisions exactes des modèles n’ont pas été enregistrées. [Voir les résultats](https://github.com/mohamedAtoui/llm-judge-audit/blob/main/evidence/six-judges/comparison.md).",
+        "technologies": ["Python"],
+        "authors": "",
+        "links": [
+          {
+            "type": "GitHub",
+            "href": "https://github.com/mohamedAtoui/llm-judge-audit",
+            "icon": "github"
+          }
+        ],
+        "image": "/project-llm-judge-audit.svg",
+        "video": "",
+        "gallery": [],
+        "featured": true
+      },
+      {
+        "title": "Git-RLMs",
+        "slug": "git-rlms",
+        "categories": ["IA", "SWE"],
+        "href": "https://github.com/mohamedAtoui/Git-RLMs",
+        "dates": "2026",
+        "active": false,
+        "description": "Un agent qui explore le code et l’historique Git avec des outils et une boucle Python persistante, des limites d’exécution et des traces consultables.",
+        "longDescription": "Le modèle consulte les fichiers, les différences et l’historique à la demande, conserve ses résultats intermédiaires et peut déléguer une question ciblée à un modèle plus petit. Le Python généré s’exécute dans un processus distinct, avec des limites de temps et de mémoire.\n\nUn dépôt de test fournit des réponses vérifiables et distingue la justesse de la réponse du succès d’exécution. Cette isolation n’est pas un bac à sable de sécurité ; aucun gain mesuré sur la référence à appel unique n’est revendiqué.",
+        "technologies": ["Python", "Git", "LLM APIs"],
+        "authors": "",
+        "links": [
+          {
+            "type": "GitHub",
+            "href": "https://github.com/mohamedAtoui/Git-RLMs",
+            "icon": "github"
+          }
+        ],
+        "image": "/project-git-rlms.svg",
+        "video": "",
+        "gallery": [],
+        "featured": true
+      },
+      {
+        "title": "FinBalance",
+        "slug": "finbalance",
+        "categories": ["IA", "Recherche", "Business"],
+        "href": "https://github.com/mohamedAtoui/finance-accounting-agent-benchmark",
+        "dates": "2026",
+        "active": false,
+        "description": "Un cadre d’évaluation d’agents comptables : écritures synthétiques, traces d’outils et rejeu déterministe rendent chaque score vérifiable.",
+        "longDescription": "J’ai construit un environnement synthétique de clôture mensuelle : générateur, outils pour agents, vérificateur en partie double et traces rejouables. Les agents ordinaires n’accèdent pas au corrigé ; les violations de comptes protégés ou d’autorisations annulent le score.\n\nLe cadre propose un adaptateur LLM optionnel, des combinaisons d’erreurs réservées à l’évaluation et une campagne de douze clôtures. Les résultats publiés proviennent d’agents programmatiques sur des données synthétiques, pas d’une évaluation LLM ou d’une entreprise réelle.",
+        "technologies": [
+          "Python",
+          "Évaluation d’agents",
+          "Comptabilité",
+          "Vérification déterministe"
+        ],
+        "authors": "",
+        "links": [
+          {
+            "type": "GitHub",
+            "href": "https://github.com/mohamedAtoui/finance-accounting-agent-benchmark",
+            "icon": "github"
+          }
+        ],
+        "image": "/project-finbalance.svg",
+        "video": "",
+        "gallery": [],
+        "featured": true
+      },
+      {
         "title": "Nordlys Labs",
         "href": "https://github.com/Nordlys-Labs/nordlys",
         "dates": "Fév. 2025 - Mai 2026",
@@ -70,180 +144,67 @@
         "image": "/proj-nordlys.png",
         "video": "",
         "slug": "nordlys-labs",
-        "categories": [
-          "IA",
-          "Business"
-        ],
+        "categories": ["IA", "Business"],
         "longDescription": "## Problème\n\nLes requêtes ne bénéficient pas toutes du même modèle, mais l’apprentissage du routage ne doit pas alourdir chaque requête.\n\n## Implémentation\n\nLe paquet public sépare trois interfaces : `Dataset` pour les résultats annotés, `Trainer` pour entraîner et sauvegarder un checkpoint, et `Router` pour le charger et sélectionner un modèle configuré. Les coûts des modèles sont une configuration explicite.\n\n## Ma contribution\n\nJ’ai cofondé Nordlys Labs et dirigé le travail de routage IA, en reliant la sélection des modèles au backend Python et à l’API. Le dépôt est une base de code d’équipe et peut inclure des changements postérieurs à la fin de mon rôle en mai 2026.",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
-        "title": "LLM Judge Audit",
-        "slug": "llm-judge-audit",
-        "categories": [
-          "IA",
-          "Recherche"
-        ],
-        "href": "https://github.com/mohamedAtoui/llm-judge-audit",
-        "dates": "Août 2026",
-        "active": false,
-        "description": "Audite les juges LLM pour détecter biais de position, longueur, auto-préférence et incohérence. Sur 150 paires JudgeBench, Ministral-8B passe de **0,61 de précision brute à 0,12 correcte dans les deux ordres**.",
-        "longDescription": "## Problème\n\nUn juge peut correspondre aux annotations humaines pour de mauvaises raisons. La précision brute peut masquer biais de position, réponses invalides et verdicts instables.\n\n## Implémentation\n\nJ’ai construit l’ingestion des paires annotées, l’exécution des sondes, le parsing, le cache, les limites de coût et les rapports. L’outil prend en charge position, longueur, auto-préférence et cohérence, avec précision, kappa de Cohen et intervalles de Wilson.\n\n## Résultat étayé\n\nLa comparaison publiée exécute les tests de base et de position sur 150 paires JudgeBench et six juges auto-hébergés. Ministral-8B obtient 0,61 de précision brute, mais 0,12 lorsqu’il doit être correct dans les deux ordres. Les 132 tests hors ligne et la démonstration scriptée valident le logiciel, pas l’expérience GPU sur six modèles.",
-        "technologies": [
-          "Python"
-        ],
-        "authors": "",
-        "links": [
-          {
-            "type": "Github",
-            "href": "https://github.com/mohamedAtoui/llm-judge-audit",
-            "icon": "github"
-          }
-        ],
-        "image": "/proj-llm-judge-audit.png",
-        "video": "",
-        "gallery": []
-      },
-      {
-        "title": "KV Cache Optimization",
+        "title": "KV-cache Experiments",
         "href": "https://github.com/mohamedAtoui/KV-cache-optimization",
         "dates": "Sept. 2025 – Avr. 2026",
         "active": false,
-        "description": "Compare des stratégies de compression du KV-cache et leur impact sur la qualité. Stratigraphic rapporte un **KV-cache analytique 2,2× plus petit pour +0,04 de perplexité** sur Llama-3.2-1B-Instruct.",
-        "technologies": [
-          "Python",
-          "PyTorch",
-          "Hugging Face",
-          "Quantification"
-        ],
+        "description": "Expériences sur l’attention et la compression du cache, distinguant simulation, estimations analytiques et stockage INT4/INT8 réellement compacté.",
+        "technologies": ["Python", "PyTorch", "Hugging Face", "Quantification"],
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/KV-cache-optimization",
             "icon": "github"
           }
         ],
-        "image": "/proj-kv-cache-optimization.png",
+        "image": "",
         "video": "",
         "slug": "kv-cache-optimization",
-        "categories": [
-          "IA",
-          "Recherche"
-        ],
-        "longDescription": "## Problème\n\nLe KV-cache grandit avec la longueur de séquence. Réduire son stockage n’est utile que si la perte de qualité est mesurée correctement.\n\n## Implémentation\n\nJ’ai implémenté des comparaisons d’attention, des expériences d’état récurrent et un benchmark couvrant FullKV, H2O, SnapKV, INT8, INT4 et Stratigraphic. Stratigraphic attribue des zones de précision par tête et conserve les tokens à forte attention en FP16.\n\n## Résultat étayé\n\nLe dépôt rapporte Llama-3.2-1B-Instruct sur WikiText-2 et A100 : perplexité 11,18 contre 11,15 pour FullKV, avec une compression analytique de 2,2×. Un résultat important du débogage fut de découvrir que la quantification s’exécutait avant RoPE et manquait la représentation réellement mise en cache ; son déplacement après RoPE a révélé la vraie dégradation INT4.\n\nLa compression est une estimation analytique du cache, pas une réduction de la mémoire GPU totale.",
-        "gallery": []
-      },
-      {
-        "title": "Git-RLMs",
-        "slug": "git-rlms",
-        "categories": [
-          "IA",
-          "SWE"
-        ],
-        "href": "https://github.com/mohamedAtoui/Git-RLMs",
-        "dates": "Jan. 2026",
-        "active": false,
-        "description": "Agent d’analyse de dépôts qui explore progressivement code et historique git via un REPL. Il fournit **12 outils git**, délégation à des sous-modèles, traces et budgets de coût stricts.",
-        "longDescription": "## Problème\n\nLes grands dépôts tiennent rarement de façon utile dans un seul contexte, et les fichiers ou commits pertinents ne sont pas connus à l’avance.\n\n## Implémentation\n\nGit-RLM conserve le contexte du dépôt hors du modèle et permet de l’inspecter avec un REPL Python itératif. Douze outils couvrent logs, diffs, blame, anciennes versions des fichiers, recherche de code, branches, tags et appels à un sous-modèle.\n\n## Contrôles d’ingénierie\n\nLa CLI et l’API Python exposent des limites de tours et de coût, enregistrent la trajectoire d’exploration et permettent une délégation ciblée à un modèle moins coûteux.",
-        "technologies": [
-          "Python",
-          "Git",
-          "OpenAI",
-          "Anthropic"
-        ],
-        "authors": "",
-        "links": [
-          {
-            "type": "Github",
-            "href": "https://github.com/mohamedAtoui/Git-RLMs",
-            "icon": "github"
-          }
-        ],
-        "image": "/proj-git-rlms.png",
-        "video": "",
-        "gallery": []
+        "categories": ["IA", "Recherche"],
+        "longDescription": "Le projet compare plusieurs mécanismes d’attention et compromis de qualité du cache KV. Le stockage compacté mesure les octets des tenseurs et la latence d’un décodage de référence ; les mesures CPU et une commande CUDA sont disponibles.\n\nLes résultats historiques utilisent une quantification simulée et des estimations analytiques. Le petit essai CPU valide le fonctionnement du banc d’essai, sans démontrer de gain mémoire ou de vitesse sur GPU avec un modèle préentraîné.",
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "Fracture",
         "slug": "fracture",
-        "categories": [
-          "IA",
-          "SWE"
-        ],
+        "categories": ["IA", "SWE"],
         "href": "https://github.com/mohamedAtoui/fracture",
         "dates": "Juin 2026",
         "active": false,
         "description": "Framework de fuzzing de l’état interne des moteurs d’inférence LLM. Il capture et mute KV-cache, planificateur et cache de préfixes, puis vérifie des invariants avec des oracles réutilisables.",
         "longDescription": "## Problème\n\nCertaines défaillances des moteurs d’inférence nécessitent des états internes rares, difficiles à atteindre uniquement par fuzzing de requêtes API.\n\n## Implémentation\n\nFracture définit trois protocoles indépendants du moteur : `Target` pour capture, restauration et progression ; `Mutator` pour perturber l’état ; `Oracle` pour détecter les violations d’invariants. Un adaptateur vLLM relie le framework à un moteur réel.\n\n## Limite des preuves\n\nLes tickets vLLM et SGLang cités dans le dépôt motivent les états ciblés par Fracture. Ils ne sont pas présentés comme des bugs découverts personnellement par ce projet. Le portfolio se concentre donc sur l’architecture de fuzzing implémentée.",
-        "technologies": [
-          "Python",
-          "vLLM",
-          "Fuzzing",
-          "Inférence LLM"
-        ],
+        "technologies": ["Python", "vLLM", "Fuzzing", "Inférence LLM"],
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/fracture",
             "icon": "github"
           }
         ],
         "image": "",
         "video": "",
-        "gallery": []
-      },
-      {
-        "title": "FinBalance",
-        "slug": "finbalance",
-        "categories": [
-          "IA",
-          "Recherche",
-          "Business"
-        ],
-        "href": "https://github.com/mohamedAtoui/finance-accounting-agent-benchmark",
-        "dates": "2026",
-        "active": false,
-        "description": "Benchmark synthétique de clôture comptable avec vérificateur déterministe, agents utilisant des outils et blocages pour les modifications comptables non autorisées.",
-        "longDescription": "## Problème\n\nUn agent financier doit être évalué sur la réconciliation effective des comptes, pas selon l’avis d’un autre modèle de langage.\n\n## Implémentation\n\nFinBalance génère des mois d’entreprise synthétiques avec six types d’écarts, dont une différence temporelle à ne pas ajuster. Les agents utilisent des outils de grand livre et de documents ; un moteur en partie double vérifie soldes, rapprochements et comptes protégés.\n\n## Preuves étayées\n\nLe benchmark inclut des agents Oracle, Baseline, Sloppy et Null pour calibrer la métrique, ainsi que des tests montrant que les corrections de référence reconstruisent les soldes propres sur plusieurs seeds. C’est une implémentation synthétique de référence, pas un système comptable de production.",
-        "technologies": [
-          "Python",
-          "Évaluation d’agents",
-          "Comptabilité",
-          "Vérification déterministe"
-        ],
-        "authors": "",
-        "links": [
-          {
-            "type": "GitHub",
-            "href": "https://github.com/mohamedAtoui/finance-accounting-agent-benchmark",
-            "icon": "github"
-          }
-        ],
-        "image": "",
-        "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "DuckBackflip",
         "slug": "duckbackflip",
-        "categories": [
-          "IA",
-          "Recherche"
-        ],
+        "categories": ["IA", "Recherche"],
         "href": "https://github.com/mohamedAtoui/DuckBackflip",
         "dates": "2026",
         "active": false,
-        "description": "Étude en simulation du football et du backflip pour Open Duck Mini. Une politique de jonglage atteint **4,87 touches consécutives en moyenne** ; l’analyse explique pourquoi le robot actuel ne peut pas faire de backflip.",
-        "longDescription": "## Problème\n\nUne courbe de récompense peut indiquer une réussite alors que les contacts, la physique instable ou les chutes produisent le score.\n\n## Implémentation\n\nJ’ai étendu la simulation Open Duck avec des tâches de football et backflip, détection des contacts à chaque sous-étape, randomisation de domaine, entraînement PPO, vérification ONNX et validation du moment cinétique. Le dépôt crédite explicitement le robot et les environnements amont.\n\n## Résultat étayé\n\nSur 128 épisodes simulés déterministes, la politique de jonglage atteint 4,87 touches consécutives en moyenne, avec un maximum de sept. Un bilan du moment montre que la position groupée ne réduit l’inertie que de 11 %, rendant le saut nécessaire irréaliste pour les servomoteurs identifiés. Tout est simulé ; aucun backflip réussi n’a été entraîné.",
-        "technologies": [
-          "Python",
-          "MuJoCo",
-          "Brax",
-          "PPO",
-          "ONNX"
-        ],
+        "description": "Expériences de simulation Open Duck Mini avec politiques de tir et jonglage publiées, déploiements reproductibles et mesures des chutes et de réussite.",
+        "longDescription": "J’ai étendu les environnements Open Duck avec des tâches de football, l’entraînement PPO, des vérifications de contact et la validation d’export ONNX, en conservant les crédits amont. Les modèles publiés incluent leurs empreintes et des commandes de reproduction.\n\nLa politique historique de jonglage atteignait 4,87 touches en moyenne, mais chutait à chaque épisode évalué. L’analyse du salto concerne le robot et les actionneurs testés ; aucun salto réussi ni robustesse entre entraînements indépendants n’est démontré.",
+        "technologies": ["Python", "MuJoCo", "Brax", "PPO", "ONNX"],
         "authors": "",
         "links": [
           {
@@ -254,49 +215,41 @@
         ],
         "image": "",
         "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "Field Report",
         "slug": "field-report",
-        "categories": [
-          "IA",
-          "SWE"
-        ],
+        "categories": ["IA", "SWE"],
         "href": "https://github.com/mohamedAtoui/Field-Report",
         "dates": "Août 2026",
         "active": false,
-        "description": "Compare la documentation des bibliothèques Python à leur usage réel dans des dépôts publics. Une exécution de référence analyse **119 dépôts et 544 appels**.",
-        "longDescription": "## Problème\n\nLa documentation décrit l’usage prévu, mais les mainteneurs ont aussi besoin de preuves sur les imports, appels et conventions réellement employés.\n\n## Implémentation\n\nField Report découvre les dépôts dépendants, vérifie les imports, extrait les appels, extrait les exemples canoniques, compare les deux jeux et produit un rapport Markdown adossé à SQLite. Le même extracteur analyse code et documentation.\n\n## Résultat étayé\n\nPour `clerk-backend-api`, le dépôt rapporte 119 dépôts importateurs et 544 appels. Il trouve cinq chemins d’import pour un même type d’options et aucun usage de la configuration de retry fournie. Les appels non résolus et recherches échouées restent visibles.",
-        "technologies": [
-          "Python",
-          "SQLite",
-          "Analyse statique",
-          "Modal"
-        ],
+        "description": "Comparer les usages d’API Python à leur documentation versionnée. Un rapport sauvegardé relie 544 appels résolus dans 119 dépôts au code source.",
+        "longDescription": "Le pipeline trouve les dépôts dépendants, extrait les appels et exemples documentaires, rapproche les versions et produit des rapports liés au code avec SQLite. Un rejeu hors ligne conserve une véritable analyse historique.\n\nUn écart avec les exemples documentés ne prouve pas un usage incorrect. Les cas de référence rédigés donnent 9 détections correctes et un appel manqué ; une annotation indépendante de code réel reste nécessaire.",
+        "technologies": ["Python", "SQLite", "Analyse statique", "Modal"],
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/Field-Report",
             "icon": "github"
           }
         ],
         "image": "",
         "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "Altair",
         "slug": "altair",
-        "categories": [
-          "SWE"
-        ],
+        "categories": ["SWE"],
         "href": "https://github.com/mohamedAtoui/Altair",
         "dates": "Fév. 2026",
         "active": false,
-        "description": "Explorateur 3D de CSV dans le navigateur avec suivi des mains local. Il rend un jeu documenté de **2 200 points en un seul appel instancié** selon trois topologies.",
-        "longDescription": "## Problème\n\nLes tableaux masquent parfois leur structure, tandis que les graphiques classiques rendent difficile l’exploration de plusieurs vues réseau.\n\n## Implémentation\n\nAltair analyse un CSV, associe colonnes numériques et catégorielles, peut exécuter UMAP dans un web worker, construit un graphe de voisins et rend tous les points avec un seul mesh instancié Three.js. MediaPipe classe les gestes localement ; les images de la webcam ne sont pas envoyées.\n\n## Preuves étayées\n\nLe dépôt documente un jeu capturé de 2 200 points, trois topologies et le suivi des gestes à environ 30 images par seconde. Il n’existe volontairement aucune limite codée du nombre de particules ; l’échelle pratique dépend de la boucle de simulation JavaScript.",
+        "description": "Un explorateur de données 3D avec exemples intégrés, commandes souris et clavier, gestes caméra optionnels et démonstration en ligne.",
+        "longDescription": "Importez un CSV ou JSON tabulaire pour explorer les points, leurs voisins et plusieurs dispositions. Les exemples sont explicitement synthétiques. L’utilisation au clavier et à la souris ne demande aucune caméra ; les refus de permission sont gérés.\n\nLe dépôt décrit les limites d’entrée, les contrôles des fichiers et les temps k-NN mesurés. [Ouvrir la démonstration](https://mohamedatoui.github.io/Altair/).",
         "technologies": [
           "TypeScript",
           "React",
@@ -307,23 +260,25 @@
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/Altair",
             "icon": "github"
+          },
+          {
+            "type": "Démo",
+            "href": "https://mohamedatoui.github.io/Altair/",
+            "icon": "globe"
           }
         ],
         "image": "",
         "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "MedVoice Assistant",
         "slug": "medvoice-assistant",
-        "categories": [
-          "IA",
-          "Business",
-          "Apprentissage"
-        ],
+        "categories": ["IA", "Business", "Apprentissage"],
         "href": "https://sales-assistant-brown.vercel.app",
         "dates": "Jan. 2026",
         "active": false,
@@ -347,203 +302,156 @@
         ],
         "image": "",
         "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "Orbit Wars",
         "slug": "orbit-wars",
-        "categories": [
-          "IA",
-          "Recherche",
-          "Apprentissage"
-        ],
+        "categories": ["IA", "Recherche", "Apprentissage"],
         "href": "https://github.com/mohamedAtoui/Orbit-Wars",
         "dates": "2026 – Présent",
         "active": true,
-        "description": "Prototype simulé combinant planification par renforcement, attaques de capteurs et détection pour satellites autonomes.",
-        "longDescription": "## Projet d’apprentissage\n\nTravail de recherche en cours, non présenté comme un système satellitaire déployé.",
-        "technologies": [
-          "Python",
-          "Apprentissage par renforcement",
-          "PPO"
-        ],
+        "description": "Expériences d’altération des observations satellitaires, détecteurs de télémétrie, missions appariées et vérification locale sans compte cloud.",
+        "longDescription": "L’étude sauvegardée compare plusieurs attaques face à un planificateur appris et un opérateur à règles. Le pipeline sépare désormais calibration et évaluation des détecteurs et conserve les configurations des politiques, missions et débuts d’attaque.\n\nLes résultats historiques utilisent une seule graine d’entraînement et un début d’attaque fixe. La campagne étendue est implémentée mais non exécutée ; le simulateur exige un environnement Basilisk compatible.",
+        "technologies": ["Python", "Apprentissage par renforcement", "PPO"],
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/Orbit-Wars",
             "icon": "github"
           }
         ],
         "image": "",
         "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "ZeroToDiffusion",
         "slug": "diffusion",
-        "categories": [
-          "IA",
-          "Recherche",
-          "Apprentissage"
-        ],
+        "categories": ["IA", "Recherche", "Apprentissage"],
         "href": "https://github.com/mohamedAtoui/ZeroToDiffusion",
         "dates": "Mars 2026",
         "active": true,
-        "description": "Implémentation pédagogique couvrant probabilités, divergence KL, ELBO, VAE et génération DDPM.",
-        "longDescription": "## Projet d’apprentissage\n\nProjet fondamental construit pour comprendre le chemin mathématique des autoencodeurs variationnels aux modèles de diffusion.",
-        "technologies": [
-          "Python",
-          "PyTorch",
-          "Jupyter"
-        ],
+        "description": "Apprendre les VAE et DDPM avec pertes explicites, ajout de bruit, entraînement et échantillonnage. Un petit essai MNIST comparable et ses modèles sont publiés.",
+        "longDescription": "Le code implémente la reparamétrisation, la perte BCE plus KL, un U-Net conditionné par le temps et l’échantillonnage DDPM. Des tests numériques vérifient pertes, calendriers et échantillonneur.\n\nL’essai CPU entraîne deux dimensions latentes VAE et un DDPM sur les mêmes 2 048 images MNIST pendant trois époques, avec un calendrier KL comparable. Les modèles publiés se rechargent et génèrent des images ; cet essai pédagogique ne compare pas des modèles convergés.",
+        "technologies": ["Python", "PyTorch", "Jupyter"],
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/ZeroToDiffusion",
             "icon": "github"
           }
         ],
-        "image": "/proj-diffusion.png",
+        "image": "",
         "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "CrossGen",
         "slug": "crossgen",
-        "categories": [
-          "IA",
-          "Recherche",
-          "Apprentissage"
-        ],
+        "categories": ["IA", "Recherche", "Apprentissage"],
         "href": "https://github.com/mohamedAtoui/CrossGen",
         "dates": "2025",
         "active": false,
-        "description": "Générateur expérimental d’idées interdomaines fondé sur analogies structurelles, critique et prédictions réfutables.",
-        "longDescription": "## Projet d’apprentissage\n\nPrototype de raisonnement dont les sorties sont des hypothèses à tester, pas des découvertes validées.",
-        "technologies": [
-          "Python",
-          "FastAPI",
-          "Typer",
-          "Claude API"
-        ],
+        "description": "Un pipeline expérimental d’idées par analogie avec références et ablations à budget comparable, suivi des coûts et exports pour évaluation à l’aveugle.",
+        "longDescription": "Le pipeline en six étapes décrit les relations d’un problème, explore d’autres domaines et développe des propositions testables. Le banc d’évaluation conserve coûts, latences, sorties et échecs pour le pipeline et ses références simples.\n\nLes expériences comparatives et ablations n’ont pas encore été exécutées, et les évaluations humaines indépendantes restent à réaliser. Les propositions sont des hypothèses, pas des découvertes validées.",
+        "technologies": ["Python", "Typer", "Claude API"],
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/CrossGen",
             "icon": "github"
           }
         ],
-        "image": "/proj-crossgen.png",
+        "image": "",
         "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "Prompt Repetition Experiment",
         "slug": "prompt-repetition-experiment",
-        "categories": [
-          "IA",
-          "Recherche",
-          "Apprentissage"
-        ],
+        "categories": ["IA", "Recherche", "Apprentissage"],
         "href": "https://github.com/mohamedAtoui/prompt-repetition-experiment",
         "dates": "Fév. 2026",
         "active": false,
-        "description": "Petite réplication de la répétition de prompts avec tests appariés de McNemar et résultats négatifs explicites.",
-        "longDescription": "## Projet d’apprentissage\n\nExpérience préliminaire sur Qwen2.5-1.5B avec 50 exemples par benchmark standard. Les autres modèles configurés ne sont pas présentés comme exécutés.",
-        "technologies": [
-          "Python",
-          "PyTorch",
-          "Jupyter"
-        ],
+        "description": "Une réplication sur petit modèle avec réponses par exemple publiées, comparaisons appariées, tests exacts de McNemar et correction des comparaisons multiples.",
+        "longDescription": "Les résultats historiques se reconstruisent à partir des CSV par exemple. L’analyse vérifie l’alignement des identifiants et étiquettes, utilise le test exact de McNemar pour les petits effectifs discordants et applique la correction de Holm rétrospective.\n\nUn protocole plus large fige les seuils et prévoit le suivi des jetons et latences, mais il n’est pas exécuté. Les petits échantillons et les révisions historiques manquantes limitent les conclusions.",
+        "technologies": ["Python", "PyTorch", "Jupyter"],
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/prompt-repetition-experiment",
             "icon": "github"
           }
         ],
         "image": "",
         "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "Claude avec Pub",
         "slug": "claude-with-ads",
-        "categories": [
-          "IA",
-          "SWE",
-          "Apprentissage"
-        ],
+        "categories": ["IA", "SWE", "Apprentissage"],
         "href": "https://github.com/mohamedAtoui/claude-thrad-ads",
         "dates": "Fév. 2026",
         "active": false,
         "description": "Prototype d’interface de chat IA financée par placement publicitaire contextuel.",
         "longDescription": "## Projet d’apprentissage\n\nExpérience produit sur le financement d’un chat IA par publicité contextuelle.",
-        "technologies": [
-          "TypeScript",
-          "Next.js",
-          "React",
-          "Django",
-          "Redis"
-        ],
+        "technologies": ["TypeScript", "Next.js", "React", "Django", "Redis"],
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/claude-thrad-ads",
             "icon": "github"
           }
         ],
-        "image": "/proj-claude-ads.png",
+        "image": "",
         "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "Business Expert Skill",
         "slug": "business-expert-skill",
-        "categories": [
-          "IA",
-          "Business",
-          "Apprentissage"
-        ],
+        "categories": ["IA", "Business", "Apprentissage"],
         "href": "https://github.com/mohamedAtoui/business-expert-skill",
         "dates": "Mars 2026",
         "active": false,
         "description": "Workflow d’agent réutilisable pour découverte, recherche, comparaison d’options et planification d’entreprise.",
         "longDescription": "## Projet d’apprentissage\n\nWorkflow structuré remplaçant les conseils génériques par des options avec coûts, délais et risques.",
-        "technologies": [
-          "Claude Code",
-          "Agent Skills"
-        ],
+        "technologies": ["Claude Code", "Agent Skills"],
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/business-expert-skill",
             "icon": "github"
           }
         ],
         "image": "",
         "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
-        "title": "Get Me Clients",
+        "title": "Lead Finder",
         "slug": "get-me-clients",
-        "categories": [
-          "IA",
-          "Business",
-          "Apprentissage"
-        ],
+        "categories": ["IA", "Business", "Apprentissage"],
         "href": "https://github.com/mohamedAtoui/get-me-clients",
         "dates": "Jan. 2026",
         "active": false,
-        "description": "Prototype de prospection pharmaceutique combinant recherche cartographique et affinage des requêtes par LLM.",
-        "longDescription": "## Projet d’apprentissage\n\nPrototype de découverte de marché couvrant les wilayas algériennes. Aucun résultat commercial ni usage en production n’est revendiqué.",
+        "description": "Trouver et exporter des prospects pharmaceutiques en Algérie, avec reprise persistante des recherches, estimation des requêtes et diagnostic de dédoublonnage.",
+        "longDescription": "Le workflow Python, FastAPI et Streamlit associe Google Maps, affinement optionnel des requêtes par LLM, normalisation et export Excel. SQLite conserve les requêtes terminées pour reprendre une recherche interrompue.\n\nL’exemple hors ligne utilise des annonces fictives. Le jeu de douze paires rédigées comporte une fusion erronée et un doublon manqué ; il ne mesure pas la précision réelle. Les coûts nécessitent des tarifs fournis et une requête interrompue peut se répéter.",
         "technologies": [
           "Python",
           "FastAPI",
@@ -554,156 +462,213 @@
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/get-me-clients",
             "icon": "github"
           }
         ],
         "image": "",
         "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
-        "title": "Détection de cyberattaques",
-        "href": "",
+        "title": "Network Intrusion Detection",
+        "href": "https://github.com/mohamedAtoui/Cyber-Attack-Detection",
         "dates": "2024",
         "active": false,
-        "description": "Projet universitaire de détection d’intrusions par ML pour réseaux embarqués de véhicules.",
-        "technologies": [
-          "Python",
-          "scikit-learn",
-          "Pandas",
-          "NumPy"
-        ],
+        "description": "Une expérience pédagogique de classification du trafic HIKARI, avec prétraitement sur l’entraînement, référence majoritaire et séparation par paires d’hôtes.",
+        "technologies": ["Python", "scikit-learn", "Pandas", "NumPy"],
         "authors": "",
-        "links": [],
-        "image": "/proj-cyber-attack.png",
+        "links": [
+          {
+            "type": "GitHub",
+            "href": "https://github.com/mohamedAtoui/Cyber-Attack-Detection",
+            "icon": "github"
+          }
+        ],
+        "image": "",
         "video": "",
         "slug": "cyber-attack-detection",
-        "categories": [
-          "IA",
-          "Recherche",
-          "Apprentissage"
-        ],
-        "longDescription": "## Projet d’apprentissage\n\nExpérimentation ML menée avec l’ISG Smart Card & IoT Security Centre. Le code de recherche reste auprès du groupe.",
-        "gallery": []
+        "categories": ["IA", "Recherche", "Apprentissage"],
+        "longDescription": "Un échantillon reproductible de 20 000 lignes HIKARI compare un découpage aléatoire à une séparation par paires d’hôtes. Le pipeline présente précision, rappel et effectifs par classe plutôt qu’une seule exactitude.\n\nLe rappel des attaques atteint environ 1,15 % avec la séparation par groupes, ce qui révèle les limites de cet exemple KNN. Ce projet public est distinct de mes recherches professionnelles en sécurité automobile.",
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "Transformer From Stones",
         "href": "https://github.com/mohamedAtoui/Transformer-From-Stones",
         "dates": "2024",
         "active": false,
-        "description": "Implémentation d’un Transformer depuis zéro : attention, encodage positionnel et entraînement.",
-        "technologies": [
-          "Python",
-          "PyTorch",
-          "NumPy"
-        ],
+        "description": "Un petit Transformer encodeur-décodeur construit en PyTorch, avec tests de masquage causal et tâche reproductible d’inversion de séquences.",
+        "technologies": ["Python", "PyTorch", "NumPy"],
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/Transformer-From-Stones",
             "icon": "github"
           }
         ],
-        "image": "/proj-transformer.png",
+        "image": "",
         "video": "",
         "slug": "transformer-from-stones",
-        "categories": [
-          "IA",
-          "Recherche",
-          "Apprentissage"
-        ],
-        "longDescription": "## Projet d’apprentissage\n\nImplémentation pédagogique de l’architecture d’« Attention Is All You Need ».",
-        "gallery": []
+        "categories": ["IA", "Recherche", "Apprentissage"],
+        "longDescription": "L’implémentation expose plongements, positions, attention multi-tête, blocs résiduels et décodage glouton. Les tests vérifient les valeurs d’attention, les gradients et l’indépendance vis-à-vis des jetons futurs.\n\nLe modèle de 43 300 paramètres inverse 119 séquences de test sur 128 après 600 mises à jour CPU. Sa normalisation à paramètres scalaires est documentée. Il s’agit d’un exercice pédagogique, pas d’un benchmark de langue.",
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "LSTM from Scratch",
         "slug": "lstm-from-scratch",
-        "categories": [
-          "IA",
-          "Recherche",
-          "Apprentissage"
-        ],
+        "categories": ["IA", "Recherche", "Apprentissage"],
         "href": "https://github.com/mohamedAtoui/LSTM-from-SCRATCH",
         "dates": "Jan. 2025",
         "active": false,
-        "description": "Implémentation d’un LSTM depuis zéro : portes, état de cellule et rétropropagation temporelle.",
-        "longDescription": "## Projet d’apprentissage\n\nExercice de modélisation de séquences conçu pour comprendre les réseaux récurrents sous les abstractions des frameworks.",
-        "technologies": [
-          "Python",
-          "NumPy"
-        ],
+        "description": "Un LSTM NumPy avec rétropropagation manuelle, différences finies, référence de gradients PyTorch et exemple de prévision reproductible.",
+        "longDescription": "Le projet expose chaque porte, état récurrent et gradient. Les contrôles numériques couvrent tous les paramètres et entrées ; un petit modèle PyTorch sert de référence indépendante.\n\nLa normalisation sur l’entraînement, l’écrêtage et quatre configurations sur un signal oscillant rendent les choix d’optimisation observables. Cette petite expérience reste pédagogique.",
+        "technologies": ["Python", "NumPy"],
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/LSTM-from-SCRATCH",
             "icon": "github"
           }
         ],
-        "image": "/proj-lstm.png",
+        "image": "",
         "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
         "title": "Mini Compiler",
         "slug": "mini-compiler",
-        "categories": [
-          "SWE",
-          "Apprentissage"
-        ],
+        "categories": ["SWE", "Apprentissage"],
         "href": "https://github.com/mohamedAtoui/Mini-Compiler",
         "dates": "Oct. 2025",
         "active": false,
-        "description": "Lexer et parseur Mini3ADR construits avec Flex et Bison pour un cours de compilation.",
-        "longDescription": "## Projet d’apprentissage\n\nProjet universitaire couvrant tokenisation, grammaire, arithmétique et contrôle de flux.",
-        "technologies": [
-          "C",
-          "Flex",
-          "Bison",
-          "Make"
-        ],
+        "description": "Un petit langage de type C avec lexeur, parseur, AST, table des symboles et code à trois adresses exécutable, réalisé avec Flex et Bison.",
+        "longDescription": "Le langage documenté couvre déclarations, expressions, comparaisons et contrôle de flux. Des cas de tokens, d’erreurs syntaxiques et sémantiques ainsi qu’un interpréteur du code généré vérifient toute la chaîne.\n\nLe dépôt forme une leçon compacte de construction de compilateur avec compilation C11 automatisée. Il ne propose pas de génération de code machine.",
+        "technologies": ["C", "Flex", "Bison", "Make"],
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/Mini-Compiler",
             "icon": "github"
           }
         ],
         "image": "",
         "video": "",
-        "gallery": []
+        "gallery": [],
+        "featured": false
       },
       {
-        "title": "Générateur de texte Harry Potter",
+        "title": "Character-level Text Generation",
         "slug": "generate-harry-potter",
-        "categories": [
-          "IA",
-          "Apprentissage"
-        ],
+        "categories": ["IA", "Apprentissage"],
         "href": "https://github.com/mohamedAtoui/GenerateHarryPotter",
         "dates": "Juil. 2024",
         "active": false,
-        "description": "Générateur de texte caractère par caractère pour étudier séquences et gradients évanescents.",
-        "longDescription": "## Projet d’apprentissage\n\nProjet pédagogique ancien consacré à la modélisation du langage par réseaux récurrents.",
-        "technologies": [
-          "Python",
-          "PyTorch",
-          "Jupyter"
-        ],
+        "description": "Un modèle de langue GRU pédagogique sur un corpus Alice du domaine public, avec pertes de validation, échantillons par température et modèle rechargeable.",
+        "longDescription": "Le projet utilise désormais un corpus du domaine public avec téléchargement explicite et provenance. L’entraînement réserve le texte de validation et sauvegarde graine, configuration, pertes et vocabulaire avec le modèle.\n\nL’essai CPU comporte 1 000 mises à jour et des échantillons à plusieurs températures. C’est un petit exemple d’apprentissage caractère par caractère ; ses textes imparfaits sont conservés.",
+        "technologies": ["Python", "PyTorch", "Jupyter"],
         "authors": "",
         "links": [
           {
-            "type": "Github",
+            "type": "GitHub",
             "href": "https://github.com/mohamedAtoui/GenerateHarryPotter",
             "icon": "github"
           }
         ],
-        "image": "/proj-harry-potter.png",
+        "image": "",
         "video": "",
+        "gallery": [],
+        "featured": false
+      },
+      {
+        "title": "Model Routing Replay",
+        "slug": "mom-routing",
+        "href": "https://github.com/mohamedAtoui/MoM-paper",
+        "dates": "2026",
+        "active": false,
+        "featured": false,
+        "description": "Évaluation imbriquée du routage à partir de résultats sauvegardés de 21 agents sur 500 tâches, avec dépôts réservés au test.",
+        "longDescription": "Le routeur choisit les plongements et nombres de groupes dans les plis d’entraînement, puis évalue des plis externes distincts. Une seconde analyse réserve des dépôts entiers au test. Configurations, découpages et choix par tâche sont publiés.\n\nIl s’agit du rejeu hors ligne de résultats sauvegardés, pas de nouvelles exécutions de correctifs. Les révisions historiques manquantes sont documentées.",
+        "categories": ["AI", "Research"],
+        "technologies": ["Python", "scikit-learn"],
+        "links": [
+          {
+            "type": "GitHub",
+            "href": "https://github.com/mohamedAtoui/MoM-paper",
+            "icon": "github"
+          }
+        ],
+        "image": "",
+        "gallery": []
+      },
+      {
+        "title": "Rarity-guided Retrieval",
+        "slug": "rarity-retrieval",
+        "href": "https://github.com/mohamedAtoui/rarity-hybrid-retrieval",
+        "dates": "2026",
+        "active": false,
+        "featured": false,
+        "description": "Une comparaison contrôlée sur 2 025 requêtes de développement. BM25 dépasse les méthodes hybrides et filtrées par rareté testées.",
+        "longDescription": "L’expérience combine BM25 sur les termes rares, BGE-small et fusion réciproque des rangs. Six seuils fixés à l’avance sont comparés aux références BM25, dense et hybride.\n\nBM25 obtient 0,4739 nDCG@10 contre 0,4146 pour l’hybride normal ; aucun seuil prédéfini ne le dépasse. Les scores par requête et l’extension posthoc séparée sont publics. Ce sont des résultats de développement.",
+        "categories": ["AI", "Research"],
+        "technologies": ["Python", "BM25", "BGE-small"],
+        "links": [
+          {
+            "type": "GitHub",
+            "href": "https://github.com/mohamedAtoui/rarity-hybrid-retrieval",
+            "icon": "github"
+          }
+        ],
+        "image": "",
+        "gallery": []
+      },
+      {
+        "title": "Fruit-fly Retrieval",
+        "slug": "fruit-fly-retrieval",
+        "href": "https://github.com/mohamedAtoui/fruit-fly-retrieval",
+        "dates": "2026",
+        "active": false,
+        "featured": false,
+        "description": "Expériences de reclassement inspiré du connectome et d’indexation sparse, avec références BM25, dense et hybride, résultats négatifs et provenance.",
+        "longDescription": "L’expérience SciFact compare un câblage mesuré à des contrôles figés et aléatoires ; une étude distincte compare des codes inspirés de la mouche à HNSW. Les rapports conservent graines, scores par requête, configurations et empreintes du code.\n\nLe reclassement à câblage mesuré obtient 0,7072 nDCG@10 contre 0,7233 pour l’hybride. Aucune expérience n’atteint son objectif déclaré ; ces résultats sont conservés sans revendiquer de gain.",
+        "categories": ["AI", "Research"],
+        "technologies": ["Python", "PyTorch", "Information Retrieval"],
+        "links": [
+          {
+            "type": "GitHub",
+            "href": "https://github.com/mohamedAtoui/fruit-fly-retrieval",
+            "icon": "github"
+          }
+        ],
+        "image": "",
+        "gallery": []
+      },
+      {
+        "title": "Cloud Crew",
+        "slug": "cloud-crew",
+        "href": "https://github.com/mohamedAtoui/Cloud-Crew",
+        "dates": "2026",
+        "active": false,
+        "featured": false,
+        "description": "Un jeu spatial pour apprendre les opérations cloud avec tâches, traces d’API, quotas par session et démonstration locale explicitement simulée.",
+        "longDescription": "Le projet relie les tâches du jeu aux services cloud, avec quotas transactionnels par session, expiration et vérifications de nettoyage. Un serveur de fixtures fournit une démonstration explicitement simulée sans créer de ressources.\n\nLe parcours cloud réel et son nettoyage n’ont pas été vérifiés lors de cette mise à jour. Quotas applicatifs, alertes de facturation et limites imposées par le fournisseur sont distingués.",
+        "categories": ["SWE", "Learning"],
+        "technologies": ["Python", "Google Cloud", "JavaScript"],
+        "links": [
+          {
+            "type": "GitHub",
+            "href": "https://github.com/mohamedAtoui/Cloud-Crew",
+            "icon": "github"
+          }
+        ],
+        "image": "",
         "gallery": []
       }
     ]
@@ -720,7 +685,7 @@
         "logoUrl": "/icon/rhul.png",
         "start": "2023",
         "end": "2026",
-        "description": "Royal Holloway est un college de recherche de l'Université de Londres, dont le département d'informatique est reconnu pour l'IA, la sécurité de l'information (ISG) et l'informatique théorique.\n\n**Cours suivis :**\n\n- Informatique Quantique\n- Traitement Automatique du Langage Naturel\n- Apprentissage Automatique\n- Apprentissage Profond\n- Compilateurs\n- Finance Computationnelle\n- Gestion de Bases de Données\n- Ingénierie Logicielle\n- Programmation Orientée Objet\n- Introduction à la Sécurité\n- Projet d'Équipe\n- Traitement de Données Multidimensionnelles\n- IA Symbolique"
+        "description": "Diplôme avec mention First-Class Honours. Domaines : apprentissage automatique, traitement du langage, statistiques et génie logiciel."
       }
     ]
   },
@@ -736,7 +701,7 @@
         "logoClassName": "p-2",
         "start": "Sept. 2026",
         "end": "Présent",
-        "description": ""
+        "description": "- Développement d’un outil de recherche d’actualités internationales qui propose des sujets adaptés à chaque rubrique, intégré à un service de recherche partagé.\n- Travail sur l’adaptation de modèles de langue à la rédaction éditoriale."
       },
       {
         "company": "Nordlys Labs",
@@ -747,51 +712,7 @@
         "logoUrl": "/icon/nordlys_logo.png",
         "start": "Fév. 2025",
         "end": "Mai 2026",
-        "description": "- Co-fondé Nordlys Labs et dirigé la recherche ML sur le **routage LLM** : choisir le meilleur modèle par requête selon les signaux de la tâche.\n- Conçu et livré un système de routage **classé devant le meilleur modèle unique publié** (Claude Opus 4.5) sur SWE-bench Verified en décembre 2025.\n- Passé la plateforme à **plus de 500 utilisateurs** ; stack de production en Python / FastAPI / LangChain avec Redis + PostgreSQL derrière un déploiement Dockerisé.\n- Sélectionné pour l'accélérateur **Antler** ; présenté le framework *MoM (Mixture of Models)* lors d'un meetup en ligne."
-      },
-      {
-        "company": "Royal Holloway, University of London",
-        "href": "https://www.royalholloway.ac.uk/",
-        "badges": [],
-        "location": "Egham, Royaume-Uni",
-        "title": "Assistant d'enseignement",
-        "logoUrl": "/icon/rhul.png",
-        "start": "Oct. 2025",
-        "end": "Mai 2026",
-        "description": "- Assistant d'enseignement pour **Programmation Orientée Objet** et **Ingénierie Logicielle** (2ème année).\n- Anime les sessions de TP hebdomadaires, debug le code étudiant en Java, et corrige les devoirs / copies d'examen.\n- Tient des permanences sur les patrons de conception, les pratiques de test et la modélisation OO."
-      },
-      {
-        "company": "London Systems Club",
-        "href": "",
-        "badges": [],
-        "location": "Londres, Royaume-Uni",
-        "title": "Co-organisateur",
-        "logoUrl": "/icon/london-systems-club.png",
-        "start": "Fév. 2026",
-        "end": "Présent",
-        "description": "- Co-organisation du London Systems Club, une communauté réunissant des ingénieurs et praticiens systèmes pour partager leur expertise, échanger des idées et apprendre les uns des autres."
-      },
-      {
-        "company": "Thinking About Thinking",
-        "href": "",
-        "badges": [],
-        "location": "Londres, Royaume-Uni",
-        "title": "Ambassadeur",
-        "logoUrl": "/icon/thinking-about-thinking.png",
-        "start": "Oct. 2025",
-        "end": "Présent",
-        "description": "- Ambassadeur de la communauté Thinking About Thinking, soutenant ses évènements et son rayonnement à Londres."
-      },
-      {
-        "company": "Stats Perform",
-        "href": "https://www.statsperform.com/",
-        "badges": [],
-        "location": "Royaume-Uni",
-        "title": "Stagiaire Data Produit",
-        "logoUrl": "/icon/statsperform.png",
-        "start": "Juin 2025",
-        "end": "Oct. 2025",
-        "description": "- Analysé des jeux de données sportifs à grande échelle (NFL, NBA, MLB) en SQL et Python ; conçu des pipelines de feature engineering et de sélection de variables pour des produits d'analyse en production.\n- Modélisé des projections de revenus sur trois ans pour la distribution sur AWS Marketplace à l'aide de **simulations Monte-Carlo**, orientant la stratégie de mise sur le marché.\n- Collaboré avec des clients grands comptes pour cadrer les livrables analytiques et présenté les résultats à des équipes produit transverses."
+        "description": "- Co-développement et exploitation d’une plateforme LLM pour **plus de 500 utilisateurs**, avec services Python/FastAPI et client React/TypeScript.\n- Responsable du routage de modèles ; le système **s’est classé devant la meilleure référence publiée à modèle unique** sur SWE-bench Verified en décembre 2025.\n- Cache, bascule automatique et réponses en streaming ; déploiement AWS avec Docker et suivi des coûts et latences."
       },
       {
         "company": "ISG Smart Card & IoT Security Centre",
@@ -802,7 +723,51 @@
         "logoUrl": "/icon/isg_logo.png",
         "start": "Déc. 2024",
         "end": "Sep. 2025",
-        "description": "- Recherche sur la **robustesse adversariale** des systèmes de détection d'intrusions basés sur le ML pour véhicules autonomes.\n- Étudié les attaques par évasion contre les modèles IDS sur réseaux véhicules (trafic CAN-bus) et exploré des défenses : entraînement adversarial et assainissement des entrées.\n- Entraîné des classifieurs PyTorch sur des datasets d'intrusions automobiles et benchmarké leur comportement sous perturbations."
+        "description": "- Entraînement et évaluation de CNN et LSTM PyTorch pour la détection d’anomalies et la robustesse adversariale sur télémétrie automobile.\n- Workflows d’évaluation reproductibles et analyse des échecs sous perturbations contrôlées."
+      },
+      {
+        "company": "Royal Holloway, University of London",
+        "href": "https://www.royalholloway.ac.uk/",
+        "badges": [],
+        "location": "Egham, Royaume-Uni",
+        "title": "Assistant d'enseignement",
+        "logoUrl": "/icon/rhul.png",
+        "start": "Oct. 2025",
+        "end": "Mai 2026",
+        "description": "- Accompagnement de **plus de 50 étudiants** en programmation objet Java et génie logiciel : travaux pratiques, revue de code et retours individuels."
+      },
+      {
+        "company": "Stats Perform",
+        "href": "https://www.statsperform.com/",
+        "badges": [],
+        "location": "Royaume-Uni",
+        "title": "Stagiaire Data Produit",
+        "logoUrl": "/icon/statsperform.png",
+        "start": "Juin 2025",
+        "end": "Oct. 2025",
+        "description": "- Workflows Python et SQL pour le traitement, le filtrage et la préparation de données sportives.\n- Échanges sur les besoins et présentation des résultats aux responsables produit et équipes analytiques."
+      },
+      {
+        "company": "London Systems Club",
+        "href": "",
+        "badges": [],
+        "location": "Londres, Royaume-Uni",
+        "title": "Co-organisateur",
+        "logoUrl": "/icon/london-systems-club.png",
+        "start": "Fév. 2026",
+        "end": "Présent",
+        "description": "- Co-organisation d’événements et de discussions pour une communauté londonienne d’ingénierie système."
+      },
+      {
+        "company": "Thinking About Thinking",
+        "href": "",
+        "badges": [],
+        "location": "Londres, Royaume-Uni",
+        "title": "Ambassadeur",
+        "logoUrl": "/icon/thinking-about-thinking.png",
+        "start": "Oct. 2025",
+        "end": "Présent",
+        "description": "- Soutien aux événements et aux activités de la communauté à Londres."
       }
     ]
   },
@@ -813,53 +778,26 @@
     "items": []
   },
   "teaching": {
-    "items": [
-      {
-        "date": "Automne 2025",
-        "location": "Royal Holloway, University of London",
-        "title": "Programmation Orientée Objet & Ingénierie Logicielle"
-      }
-    ]
+    "items": []
   },
   "skills": {
-    "ML & IA": [
+    "ML et évaluation": [
       "Python",
       "PyTorch",
-      "TensorFlow",
       "Hugging Face",
       "scikit-learn",
-      "LangChain",
       "NumPy",
-      "Pandas",
-      "Prolog (IA Symbolique)"
+      "pandas"
     ],
-    "Backend": [
+    "Agents et recherche": ["LLM APIs", "BM25", "Embeddings", "RAG", "pytest"],
+    "Développement produit": [
       "FastAPI",
-      "PostgreSQL",
-      "Redis",
-      "SQL",
-      "Go",
-      "Kafka"
-    ],
-    "Frontend": [
       "TypeScript",
-      "Next.js",
       "React",
-      "Vite",
-      "Three.js"
+      "PostgreSQL",
+      "Redis"
     ],
-    "Infrastructure": [
-      "Docker",
-      "AWS",
-      "Modal",
-      "Git",
-      "Linux"
-    ],
-    "Langages": [
-      "Java",
-      "Pascal",
-      "Lex (Compilateurs)"
-    ]
+    "Infrastructure": ["AWS", "Docker", "Git", "CI/CD", "Linux"]
   },
   "reviewerConferences": [],
   "reviewerJournals": [],
