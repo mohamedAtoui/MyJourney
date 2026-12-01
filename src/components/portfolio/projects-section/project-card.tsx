@@ -15,6 +15,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -222,6 +223,9 @@ export function ProjectCard({
           <DialogTitle className="text-xl [&_img]:inline-block [&_img]:h-[1em] [&_img]:w-auto [&_img]:align-baseline">
             <CustomReactMarkdown>{title}</CustomReactMarkdown>
           </DialogTitle>
+          <DialogDescription className="sr-only">
+            {description}
+          </DialogDescription>
           <time className="font-sans text-xs text-muted-foreground">{dates}</time>
         </DialogHeader>
 
