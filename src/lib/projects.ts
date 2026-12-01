@@ -16,6 +16,7 @@ export interface ProjectItem {
   readonly href?: string;
   readonly dates: string;
   readonly active: boolean;
+  readonly featured?: boolean;
   readonly description: string;
   readonly longDescription: string;
   readonly categories: readonly string[];

@@ -1,174 +1,100 @@
-% Mohamed Atoui — CV
-% Build:  xelatex Mohamed_Atoui_CV.tex
-% Editable source for /public/Mohamed_Atoui_CV.pdf (kept in sync with the portfolio content).
-\documentclass[a4paper,10pt]{article}
-
-\usepackage[top=1.25cm,bottom=1.25cm,left=1.6cm,right=1.6cm]{geometry}
-\usepackage{fontspec}
+% Mohamed Atoui - portfolio CV. Compile as a standalone document.
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=1.5cm,bottom=1.5cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{xcolor}
-\usepackage{array}
-\usepackage{graphicx}
-\graphicspath{{../public/icon/}}
 \usepackage[hidelinks]{hyperref}
-
-% ---- Fonts (macOS system font; close to the original LibreOffice look) ----
-\setmainfont{Helvetica Neue}[
-  BoldFont       = * Bold,
-  ItalicFont     = * Italic,
-  BoldItalicFont = * Bold Italic,
-]
-\newfontfamily\namefont{Helvetica Neue}[LetterSpace=6.0, BoldFont = * Bold]
-
-\linespread{1.04}
+\renewcommand{\familydefault}{\sfdefault}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2em}
 \pagestyle{empty}
-
-% ---- Helpers ----------------------------------------------------------------
-\newcommand{\cvsection}[1]{%
-  \vspace{7pt}%
-  {\bfseries\fontsize{11}{13}\selectfont\MakeUppercase{#1}}\par
-  \vspace{1.5pt}{\color{black!75}\hrule height 0.6pt}\vspace{4pt}%
-}
-
-% role, organisation, dates
-\newcommand{\job}[3]{%
-  \noindent\textbf{#1}, \textit{#2}\hfill {\color{black!70}#3}\par\vspace{1.5pt}%
-}
-
-% project title, tech stack
-\newcommand{\project}[2]{%
-  \noindent\textbf{#1}\,\textit{#2}\par\vspace{1pt}%
-}
-
-\newcommand{\skill}[2]{\noindent\textbf{#1:} #2\par\vspace{1.5pt}}
-
-\newenvironment{tight}{%
-  \begin{list}{\textbullet}{%
-    \setlength{\leftmargin}{1.35em}\setlength{\labelsep}{0.5em}%
-    \setlength{\itemsep}{1.0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2.5pt}%
-    \setlength{\partopsep}{0pt}}%
-}{\end{list}}
-
-% =============================================================================
+\definecolor{muted}{gray}{0.35}
+\hypersetup{pdftitle={Mohamed Atoui - AI Engineer},pdfauthor={Mohamed Atoui}}
+\newcommand{\cvsection}[1]{\vspace{9pt}{\large\bfseries #1}\par\vspace{3pt}{\color{black!35}\hrule}\vspace{6pt}}
+\newcommand{\job}[3]{\textbf{#1}\hfill{\small\color{muted}#3}\par\textit{#2}\par}
+\newcommand{\project}[3]{\textbf{\href{#2}{#1}}\hfill{\small\color{muted}#3}\par}
+\newcommand{\skill}[2]{\textbf{#1:} #2\par\vspace{4pt}}
+\newenvironment{cvitems}{\begin{list}{\textbullet}{\setlength{\leftmargin}{1.3em}\setlength{\labelsep}{0.5em}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{4pt}\setlength{\partopsep}{0pt}}}{\end{list}}
 \begin{document}
+\fontsize{10.5}{13}\selectfont
+\raggedright
+{\LARGE\bfseries Mohamed Atoui}\par\vspace{4pt}
+{\large AI Engineer}\par\vspace{5pt}
+London, UK \enspace\textbar\enspace
+\href{mailto:mohamedelamineatoui@gmail.com}{mohamedelamineatoui@gmail.com}
+\enspace\textbar\enspace +44 7985 665024\par\vspace{3pt}
+\href{https://www.mohamedatoui.uk/}{mohamedatoui.uk}
+\enspace\textbar\enspace \href{https://github.com/mohamedAtoui}{GitHub: mohamedAtoui}
+\enspace\textbar\enspace \href{https://www.linkedin.com/in/mohamed-el-amine-atoui-3a39a5299}{LinkedIn}
 
-% ---- Header -----------------------------------------------------------------
-\begin{center}
-  {\namefont\bfseries\fontsize{23}{27}\selectfont MOHAMED ATOUI}\\[5pt]
-  {\itshape AI Engineer\, $\cdot$\, Researcher\, $\cdot$\, Builder}\\[3pt]
-  London, UK\, $\cdot$\, mohamedelamineatoui@gmail.com\, $\cdot$\, +44\,7985\,665024\\[3pt]
-  \href{https://mohamedatoui.uk}{\underline{mohamedatoui.uk}}\quad|\quad
-  \href{https://www.linkedin.com/in/mohamed-el-amine-atoui-3a39a5299}{\underline{LinkedIn}}\quad|\quad
-  \href{https://github.com/mohamedAtoui}{\underline{GitHub}}
-\end{center}
-\vspace{2pt}{\color{black!75}\hrule height 0.8pt}
+\cvsection{Profile}
+AI engineer at dmg::media and former startup co-founder. Co-built an LLM platform for \textbf{500+ users}, with experience in Python services, model routing and user-facing products. Focused on retrieval, tool-using agents and evaluation. First-Class Computer Science and AI graduate from Royal Holloway.
 
-% ---- Summary ----------------------------------------------------------------
-\cvsection{Summary}
-AI engineer in dmg::media's Innovation Team and a First-Class Computer Science \& AI graduate from Royal Holloway (2026). Previously co-founded Nordlys Labs, building an LLM platform for \textbf{500+ users} with Python/FastAPI services, model routing and production deployment. Experience across applied ML experiments, retrieval evaluation and tool-using agents.
-
-% ---- Experience -------------------------------------------------------------
 \cvsection{Experience}
+\job{AI Engineer}{dmg::media, Innovation Team}{Sep 2026 -- Present}
+\begin{cvitems}
+\item Built a story-finder that searches international news and surfaces relevant stories for each editorial desk, integrating a shared retrieval service.
+\item Worked on language-model fine-tuning for editorial writing.
+\end{cvitems}
+\vspace{3pt}
+\job{Co-Founder \& AI Lead}{Nordlys Labs}{Feb 2025 -- May 2026}
+\begin{cvitems}
+\item Co-built and operated an LLM platform for \textbf{500+ users}, with Python/FastAPI services, a React/TypeScript client and direct user feedback.
+\item Led model-routing work; the system \textbf{ranked above the strongest published single-model baseline} on SWE-bench Verified in December 2025.
+\item Built caching, automatic failover and streamed responses; deployed on AWS using Docker and CI/CD, monitoring request cost and latency.
+\end{cvitems}
+\vspace{3pt}
+\job{Machine Learning Researcher}{ISG Smart Card \& IoT Security Centre, Royal Holloway}{Dec 2024 -- Sep 2025}
+\begin{cvitems}
+\item Trained and evaluated PyTorch CNN and LSTM models for anomaly detection and adversarial robustness on automotive sequential telemetry.
+\item Built repeatable evaluation workflows with seeded runs and controlled comparisons; investigated failures under perturbations and documented findings.
+\end{cvitems}
+\vspace{3pt}
+\job{Teaching Assistant}{Royal Holloway, University of London}{Oct 2025 -- May 2026}
+\begin{cvitems}
+\item Supported \textbf{50+ students} in Java Object-Oriented Programming and Software Engineering through practical labs, code review and individual feedback.
+\end{cvitems}
+\vspace{3pt}
+\job{Product Data Intern}{Stats Perform}{Jun 2025 -- Oct 2025}
+\begin{cvitems}
+\item Built Python and SQL workflows for sports-data processing, filtering and feature preparation.
+\item Discussed requirements with product owners and explained findings to analytics and product teams.
+\end{cvitems}
 
-\job{AI Engineer}{\raisebox{-0.2ex}{\includegraphics[height=0.34cm]{dmg-media.png}}\hspace{0.35em}\href{https://www.dmgmedia.co.uk/}{dmg::media}, Innovation Team}{Sep 2026 -- Present}
-\vspace{4pt}
+\cvsection{Education}
+\textbf{BSc (Hons) Computer Science \& Artificial Intelligence}\hfill{\small\color{muted}2023 -- 2026}\par
+Royal Holloway, University of London \enspace\textbar\enspace \textbf{First-Class Honours}
 
-\job{Co-organiser}{London Systems Club}{Feb 2026 – Present}
-\begin{tight}
-  \item Co-organise a London community bringing together systems-level engineers and practitioners to share expertise, exchange ideas, and learn from one another.
-\end{tight}
-\vspace{4pt}
-
-\job{Teaching Assistant}{Royal Holloway, University of London}{Oct 2025 – May 2026}
-\begin{tight}
-  \item Mentored \textbf{50+ students} in Object-Oriented Programming and Software Engineering; supported lab sessions with hands-on Java/Python help, and graded assignments with detailed feedback on code quality and engineering standards.
-\end{tight}
-\vspace{4pt}
-
-\job{Ambassador}{Thinking About Thinking}{Oct 2025 – Present}
-\begin{tight}
-  \item Represent the community in London, supporting its events and outreach.
-\end{tight}
-\vspace{4pt}
-
-\job{Co-Founder \& AI Lead}{Nordlys Labs}{Feb 2025 – May 2026}
-\begin{tight}
-  \item Built \textbf{Hypernova}, a Mixture of Models framework that lets developers compose their own LLM routers across heterogeneous backends. \textbf{Ranked above the strongest published single-model baseline} (Claude Opus 4.5) on SWE-bench Verified in December 2025, and served 500+ users in production.
-  \item Designed an \textbf{intelligent routing layer} that scores prompt complexity and dispatches inference across 30+ models, reducing inference cost 50–60\% versus running frontier models directly.
-  \item Built the \textbf{production backend} (Python, FastAPI, PostgreSQL, Redis, Docker), the client-facing API, and a \textbf{real-time monitoring dashboard} tracking accuracy, latency, and per-model cost. Defined corrective-action workflows when production performance regressed.
-  \item Worked directly with non-technical clients to gather requirements and translate technical work into commercial-grade product surfaces, real-time dashboards, and integration guides.
-\end{tight}
-\vspace{4pt}
-
-\job{Product Data Intern}{Stats Perform}{Jun 2025 – Oct 2025}
-\begin{tight}
-  \item Analysed large-scale sports datasets (NFL, NBA, MLB) using SQL and Python; built feature-engineering pipelines and feature-selection algorithms for production analytics products.
-  \item Modelled revenue projections for AWS marketplace distribution using \textbf{Monte-Carlo simulations}, informing go-to-market strategy.
-  \item Worked directly with \textbf{enterprise clients} to scope analytics deliverables and presented findings to cross-functional product teams.
-\end{tight}
-\vspace{4pt}
-
-\job{Machine Learning Researcher}{Information Security Group (ISG), Royal Holloway}{Dec 2024 – Sep 2025}
-\begin{tight}
-  \item Researched \textbf{adversarial robustness and representation learning} in ML-based perception and intrusion-detection systems for autonomous vehicles, analysing failure modes under attack and distribution shift.
-  \item Designed and trained \textbf{CNN and LSTM models} in PyTorch; built an end-to-end evaluation framework with controlled ablations on real-world automotive sensor datasets.
-  \item Co-authored \textbf{academic reports and technical whitepapers} documenting methodology, experimental setup, and findings for technical reviewers.
-\end{tight}
-
-% ---- Selected Projects ------------------------------------------------------
 \newpage
 \cvsection{Selected Projects}
+\project{JudgeAudit}{https://github.com/mohamedAtoui/llm-judge-audit}{Python \enspace\textbar\enspace LLM evaluation}
+\begin{cvitems}
+\item Built a library and CLI for evaluating LLM judges against reference labels, including answer-order sensitivity, invalid-response handling and confidence intervals.
+\item Published raw verdicts, prompts and configurations for \textbf{six judges on 150 JudgeBench pairs}. Ministral-8B was correct on \textbf{91/150} baseline decisions but only \textbf{18/150} pairs in both answer orders.
+\end{cvitems}
+\vspace{7pt}
+\project{Git-RLMs}{https://github.com/mohamedAtoui/Git-RLMs}{Python \enspace\textbar\enspace Agents \enspace\textbar\enspace Git}
+\begin{cvitems}
+\item Built an agent that investigates source code and Git history through tools and a persistent Python exploration loop, gathering context on demand and delegating focused subqueries.
+\item Added a separate execution process, deadlines, memory guards and structured traces. Built answer-keyed Git fixtures that score answer correctness separately from execution success.
+\end{cvitems}
+\vspace{7pt}
+\project{FinBalance}{https://github.com/mohamedAtoui/finance-accounting-agent-benchmark}{Python \enspace\textbar\enspace Agent evaluation}
+\begin{cvitems}
+\item Built a reusable evaluation framework for synthetic month-end reconciliation, with ledger/document tools, hidden reference solutions and deterministic double-entry replay.
+\item Added an optional LLM adapter, replayable traces and scorecards, held-out error combinations and twelve-close campaigns, validated with programmatic reference agents.
+\end{cvitems}
 
-\project{StratigraphicKV, Hybrid KV-Cache Method (Undergraduate FYP)}{ $\cdot$ Python $\cdot$ PyTorch $\cdot$ HuggingFace Transformers}
-\begin{tight}
-  \item Benchmarked four attention mechanisms (MHA, MQA, GQA, MLA) in iso-parameter 16M-param transformers under controlled experimental conditions; MLA reached \textbf{13–26\% lower perplexity} than MHA at 72\% smaller cache.
-  \item Built \textbf{StratigraphicKV}, a layered method combining approaches across the KV-cache literature: classifies attention heads as retrieval or streaming and swaps the streaming cache for O(1) recurrent state. On Llama-3.1-8B: \textbf{62\% memory reduction} at +0.09 perplexity. Self-directed, topic and direction my own.
-\end{tight}
-\vspace{3pt}
-
-\project{ZeroToDiffusion, Diffusion Models From First Principles}{ $\cdot$ Python $\cdot$ PyTorch}
-\begin{tight}
-  \item From-scratch implementation of \textbf{DDPM and a VAE} in PyTorch. Derived the variational lower bound, implemented forward and reverse processes, tested each component (noise schedule, loss, sampler) in isolation before composition.
-  \item Built without library wrappers to develop a working understanding of objective decomposition, inductive biases, and reverse-process parameterisation.
-\end{tight}
-\vspace{3pt}
-
-\project{CrossGen, Multi-Stage LLM Reasoning Pipeline}{ $\cdot$ Python $\cdot$ FastAPI $\cdot$ Claude API $\cdot$ Pydantic}
-\begin{tight}
-  \item Designed a \textbf{6-stage agentic reasoning pipeline} (Gentner's Structure-Mapping Theory) that decomposes problems into domain-neutral relations and discovers solutions by mapping structural parallels across 42 curated domains.
-  \item Hybrid deterministic + LLM architecture with mandatory weakness documentation and falsifiable predictions for every output, built for evaluability and reliable production behaviour.
-\end{tight}
-\vspace{3pt}
-
-\project{TurboQuant, Vector Quantisation Library (co-built with a friend)}{ $\cdot$ Zig $\cdot$ SIMD $\cdot$ Python}
-\begin{tight}
-  \item Co-built a Zig implementation of Google's TurboQuant online vector-quantisation algorithm: \textbf{\textasciitilde3 bits/dim} ($\approx$6$\times$ compression) of float embeddings with near-perfect recall@10. Targets memory-efficient inference under tight resource budgets.
-\end{tight}
-
-% ---- Technical Skills -------------------------------------------------------
 \cvsection{Technical Skills}
-\skill{Programming}{Python, TypeScript, JavaScript, Java, C, SQL}
-\skill{ML \& Deep Learning}{PyTorch, TensorFlow, Scikit-learn, HuggingFace Transformers, NumPy, Pandas, ONNX}
-\skill{Generative \& Representation Learning}{Diffusion (DDPM), VAEs, autoregressive transformers, attention mechanisms (MHA/MQA/GQA/MLA), self-supervised methods}
-\skill{Agentic AI \& LLMs}{LangGraph, LangChain, Claude API, RAG, Sentence Transformers, ChromaDB, multi-agent orchestration, prompt engineering}
-\skill{Research Methods}{Ablation studies, systematic benchmarking, adversarial robustness, hypothesis-driven experimentation, technical writing}
-\skill{Infrastructure}{Linux, Docker, Git, GitLab CI/CD, FastAPI, AWS, Azure, GPU training}
-\skill{Languages}{English (fluent) $\cdot$ French (fluent) $\cdot$ Arabic (native)}
+\skill{Programming}{Python, TypeScript, JavaScript, SQL, Java, C}
+\skill{ML \& evaluation}{PyTorch, Hugging Face Transformers, scikit-learn, NumPy, pandas, controlled comparisons, confidence intervals, pytest}
+\skill{Agents \& retrieval}{LLM APIs, tool orchestration, RAG, embeddings, BM25, reciprocal rank fusion, model routing}
+\skill{Product \& infrastructure}{FastAPI, React, PostgreSQL, Redis, AWS, Docker, Git, CI/CD, Linux}
+\skill{Languages}{Arabic (native), English (fluent), French (fluent)}
 
-% ---- Education --------------------------------------------------------------
-\cvsection{Education}
-\noindent\textbf{Royal Holloway, University of London}\hfill {\color{black!70}Sep 2023 – Jun 2026}\par
-\textit{BSc (Hons) Computer Science \& Artificial Intelligence $\cdot$ First-Class Honours}\par
-\vspace{2pt}
-Quantum Computing $\cdot$ Computational Finance, Machine Learning, Deep Learning, Natural Language Processing, Statistics.
-
-% ---- Honors & Awards --------------------------------------------------------
-\cvsection{Honors \& Awards}
-\begin{tight}
-  \item \textbf{International Youth Robotics Competition} (2020): placed 1st; the team was honoured by the President of Algeria. I was 14.
-  \item \textbf{E-commerce business} (2024): co-founded with two friends after my first year of university; borrowed £1,500 each, ran sourcing/marketing/fulfilment, and turned a profit within three months. Business is still operating today.
-  \item \textbf{MoM Framework public talk} (Feb 2026): presented Hypernova's Mixture of Models architecture to a technical audience.
-\end{tight}
-
+\cvsection{Community \& Recognition}
+\textbf{London Systems Club} -- Co-organiser, Feb 2026 -- Present. Organise technical events and discussions for systems engineers.\par\vspace{5pt}
+\textbf{Thinking About Thinking} -- Ambassador, Oct 2025 -- Present. Support events and outreach in London.\par\vspace{5pt}
+\textbf{International Youth Robotics Competition} -- First place, 2020.
 \end{document}

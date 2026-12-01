@@ -9,7 +9,6 @@ export default function Brief({
   description,
   avatarUrl,
   className = "",
-  locale,
 }: {
   name: string;
   firstName?: string;

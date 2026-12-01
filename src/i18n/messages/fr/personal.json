@@ -7,10 +7,10 @@
   },
   "subtitle": "Licence Informatique et IA, mention Très Bien",
   "headline": "Ingénieur IA, Londres",
-  "metaDescription": "Ingénieur IA au sein de l'Innovation Team de dmg::media à Londres. Diplômé en informatique et IA de Royal Holloway avec mention Très Bien. ML appliqué, systèmes LLM et évaluation.",
+  "metaDescription": "Ingénieur IA chez dmg::media et ancien cofondateur d’une plateforme LLM pour plus de 500 utilisateurs. Recherche d’information, agents et évaluation.",
   "welcome": "Bienvenue sur mon portfolio !",
   "ogImageUrl": "",
-  "bioMarkdown": "Salut, je suis Mohamed. Je suis ingénieur IA au sein de l'Innovation Team chez ![Logo dmg::media](/icon/dmg-media.png) [dmg::media](https://www.dmgmedia.co.uk/).\n\nAuparavant, j'étais Co-Fondateur & Responsable IA chez ![Nordlys Logo](/icon/nordlys_logo.png) [Nordlys Labs](https://github.com/Nordlys-Labs/nordlys), où notre système de routage LLM s’est **classé devant le meilleur modèle unique publié** (Claude Opus 4.5) sur SWE-bench Verified en décembre 2025, et a atteint plus de 500 utilisateurs.\n\nJe suis diplômé (2026) en Informatique & IA de ![RHUL Logo](/icon/rhul.png) [Royal Holloway](https://www.royalholloway.ac.uk/), avec mention Très Bien. Mes recherches ont porté sur les mécanismes d'attention des transformers et la compression du KV-cache. J'ai également travaillé sur la robustesse adversariale à l'ISG Smart Card & IoT Security Centre et sur l'analyse sportive chez ![Stats Perform Logo](/icon/statsperform.png) [Stats Perform](https://www.statsperform.com/).\n\nPlus de détails dans mon [CV](/Mohamed_Atoui_CV.pdf).\n\n**Intérêts :** Apprentissage automatique, Systèmes LLM, IA appliquée, Développement produit.",
+  "bioMarkdown": "Je suis ingénieur IA dans l’équipe Innovation de [dmg::media](https://www.dmgmedia.co.uk/), où je développe des outils pour les équipes éditoriales, dont un outil de recherche d’actualités internationales.\n\nJ’ai auparavant cofondé [Nordlys Labs](https://github.com/Nordlys-Labs/nordlys), contribué à une plateforme LLM pour **plus de 500 utilisateurs** et dirigé le travail de routage des modèles.\n\nJe m’intéresse à la recherche d’information, aux agents et à leur évaluation. Je suis diplômé en informatique et IA de Royal Holloway, avec mention First-Class Honours. [Télécharger mon CV](/Mohamed_Atoui_CV.pdf).",
   "location": {
     "name": "Londres, Royaume-Uni",
     "city": "Londres",
