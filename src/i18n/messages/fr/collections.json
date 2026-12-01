@@ -596,7 +596,7 @@
         "featured": false,
         "description": "Évaluation imbriquée du routage à partir de résultats sauvegardés de 21 agents sur 500 tâches, avec dépôts réservés au test.",
         "longDescription": "Le routeur choisit les plongements et nombres de groupes dans les plis d’entraînement, puis évalue des plis externes distincts. Une seconde analyse réserve des dépôts entiers au test. Configurations, découpages et choix par tâche sont publiés.\n\nIl s’agit du rejeu hors ligne de résultats sauvegardés, pas de nouvelles exécutions de correctifs. Les révisions historiques manquantes sont documentées.",
-        "categories": ["AI", "Research"],
+        "categories": ["IA", "Recherche"],
         "technologies": ["Python", "scikit-learn"],
         "links": [
           {
@@ -617,7 +617,7 @@
         "featured": false,
         "description": "Une comparaison contrôlée sur 2 025 requêtes de développement. BM25 dépasse les méthodes hybrides et filtrées par rareté testées.",
         "longDescription": "L’expérience combine BM25 sur les termes rares, BGE-small et fusion réciproque des rangs. Six seuils fixés à l’avance sont comparés aux références BM25, dense et hybride.\n\nBM25 obtient 0,4739 nDCG@10 contre 0,4146 pour l’hybride normal ; aucun seuil prédéfini ne le dépasse. Les scores par requête et l’extension posthoc séparée sont publics. Ce sont des résultats de développement.",
-        "categories": ["AI", "Research"],
+        "categories": ["IA", "Recherche"],
         "technologies": ["Python", "BM25", "BGE-small"],
         "links": [
           {
@@ -638,7 +638,7 @@
         "featured": false,
         "description": "Expériences de reclassement inspiré du connectome et d’indexation sparse, avec références BM25, dense et hybride, résultats négatifs et provenance.",
         "longDescription": "L’expérience SciFact compare un câblage mesuré à des contrôles figés et aléatoires ; une étude distincte compare des codes inspirés de la mouche à HNSW. Les rapports conservent graines, scores par requête, configurations et empreintes du code.\n\nLe reclassement à câblage mesuré obtient 0,7072 nDCG@10 contre 0,7233 pour l’hybride. Aucune expérience n’atteint son objectif déclaré ; ces résultats sont conservés sans revendiquer de gain.",
-        "categories": ["AI", "Research"],
+        "categories": ["IA", "Recherche"],
         "technologies": ["Python", "PyTorch", "Information Retrieval"],
         "links": [
           {
@@ -659,7 +659,7 @@
         "featured": false,
         "description": "Un jeu spatial pour apprendre les opérations cloud avec tâches, traces d’API, quotas par session et démonstration locale explicitement simulée.",
         "longDescription": "Le projet relie les tâches du jeu aux services cloud, avec quotas transactionnels par session, expiration et vérifications de nettoyage. Un serveur de fixtures fournit une démonstration explicitement simulée sans créer de ressources.\n\nLe parcours cloud réel et son nettoyage n’ont pas été vérifiés lors de cette mise à jour. Quotas applicatifs, alertes de facturation et limites imposées par le fournisseur sont distingués.",
-        "categories": ["SWE", "Learning"],
+        "categories": ["SWE", "Apprentissage"],
         "technologies": ["Python", "Google Cloud", "JavaScript"],
         "links": [
           {

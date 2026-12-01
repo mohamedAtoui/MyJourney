@@ -20,7 +20,7 @@ interface WorkProps {
 export default function Work({ work }: WorkProps) {
   return (
     <div className="flex flex-col gap-y-3">
-      {work.map((item) => (
+      {work.map((item, index) => (
         <ResumeCard
           key={item.company}
           logoUrl={item.logoUrl}
@@ -33,6 +33,7 @@ export default function Work({ work }: WorkProps) {
           badges={item.badges}
           period={`${item.start} - ${item.end ?? "Present"}`}
           description={item.description}
+          defaultExpanded={index === 0}
           useMarkdown
         />
       ))}

@@ -97,6 +97,7 @@ export default async function Page(props: {
     href?: string;
     dates: string;
     active: boolean;
+    featured?: boolean;
     description: string;
     technologies: string[];
     authors: string;
@@ -192,6 +193,18 @@ export default async function Page(props: {
         </BlurFade>
       </section>
 
+      {/* Work Section */}
+      {Array.isArray(workItems) && workItems.length > 0 && (
+        <section id="work">
+          <div className="flex min-h-0 flex-col gap-y-3">
+            <h2 className="text-xl font-bold">
+              {t("sections.workExperience")}
+            </h2>
+            <Work work={workItems} />
+          </div>
+        </section>
+      )}
+
       {/* Projects Section */}
       {projectsItems && projectsItems.length > 0 && (
         <section id="projects">
@@ -207,18 +220,28 @@ export default async function Page(props: {
               </div>
             </div>
             <ProjectsSection
-              projects={projectsItems.map((project) => ({
-                ...project,
-                links: project.links?.map((link) => ({
-                  ...link,
-                  icon: getIconComponent(link.icon),
-                })),
-              }))}
+              projects={projectsItems
+                .filter((project) => project.featured)
+                .map((project) => ({
+                  ...project,
+                  links: project.links?.map((link) => ({
+                    ...link,
+                    icon: getIconComponent(link.icon),
+                  })),
+                }))}
               delay={BLUR_FADE_DELAY * 3}
-              mobileDisplayCount={4}
+              mobileDisplayCount={3}
               desktopDisplayCount={3}
               showAllText={t("showAll")}
             />
+            <div className="text-center">
+              <Link
+                href={`${locale === routing.defaultLocale ? "" : `/${locale}`}/work`}
+                className="hover:text-muted-foreground text-sm underline underline-offset-4"
+              >
+                {t("sections.viewAllProjects")} &rarr;
+              </Link>
+            </div>
           </div>
         </section>
       )}
@@ -283,18 +306,6 @@ export default async function Page(props: {
           <div className="flex min-h-0 flex-col gap-y-3">
             <h2 className="text-xl font-bold">{t("sections.education")}</h2>
             <Education educations={educationItems} />
-          </div>
-        </section>
-      )}
-
-      {/* Work Section */}
-      {Array.isArray(workItems) && workItems.length > 0 && (
-        <section id="work">
-          <div className="flex min-h-0 flex-col gap-y-3">
-            <h2 className="text-xl font-bold">
-              {t("sections.workExperience")}
-            </h2>
-            <Work work={workItems} />
           </div>
         </section>
       )}

@@ -15,6 +15,7 @@ interface ProjectDetailModalProps {
   project: ProjectItem | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onCloseAutoFocus: () => void;
   labels: {
     technologies: string;
     gallery: string;
@@ -25,6 +26,7 @@ export function ProjectDetailModal({
   project,
   open,
   onOpenChange,
+  onCloseAutoFocus,
   labels,
 }: ProjectDetailModalProps) {
   return (
@@ -43,23 +45,23 @@ export function ProjectDetailModal({
             </DialogPrimitive.Overlay>
             <DialogPrimitive.Content
               asChild
-              onOpenAutoFocus={(e) => e.preventDefault()}
+              onCloseAutoFocus={(event) => {
+                event.preventDefault();
+                onCloseAutoFocus();
+              }}
             >
               <motion.div
-                className="fixed inset-x-4 bottom-4 top-16 z-50 mx-auto max-w-2xl overflow-y-auto rounded-lg border bg-background p-6 shadow-lg sm:inset-x-auto sm:bottom-auto sm:left-[50%] sm:top-[50%] sm:w-full sm:translate-x-[-50%] sm:translate-y-[-50%] sm:max-h-[85vh]"
+                className="bg-background fixed inset-x-4 top-16 bottom-4 z-50 mx-auto max-w-2xl overflow-y-auto rounded-lg border p-6 shadow-lg sm:inset-x-auto sm:top-[50%] sm:bottom-auto sm:left-[50%] sm:max-h-[85vh] sm:w-full sm:translate-x-[-50%] sm:translate-y-[-50%]"
                 initial={{ opacity: 0, y: 20, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 20, scale: 0.98 }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
               >
-                <DialogPrimitive.Close className="absolute right-4 top-4 z-10 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+                <DialogPrimitive.Close className="ring-offset-background focus:ring-ring absolute top-4 right-4 z-10 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-none">
                   <Cross2Icon className="h-4 w-4" />
                   <span className="sr-only">Close</span>
                 </DialogPrimitive.Close>
 
-                <DialogPrimitive.Title className="sr-only">
-                  {project.title}
-                </DialogPrimitive.Title>
                 <DialogPrimitive.Description className="sr-only">
                   {project.description}
                 </DialogPrimitive.Description>
@@ -98,9 +100,11 @@ export function ProjectDetailModal({
 
                 {/* Title + dates + active badge */}
                 <div className="mb-3">
-                  <h2 className="text-2xl font-semibold tracking-tight">
-                    {project.title}
-                  </h2>
+                  <DialogPrimitive.Title asChild>
+                    <h2 className="text-2xl font-semibold tracking-tight">
+                      {project.title}
+                    </h2>
+                  </DialogPrimitive.Title>
                   <time className="text-muted-foreground mt-1 block text-sm">
                     {project.dates}
                   </time>
@@ -124,7 +128,7 @@ export function ProjectDetailModal({
                 {/* Tech stack badges */}
                 {project.technologies && project.technologies.length > 0 && (
                   <div className="mb-3">
-                    <p className="text-muted-foreground mb-1 text-xs font-medium uppercase tracking-wider">
+                    <p className="text-muted-foreground mb-1 text-xs font-medium tracking-wider uppercase">
                       {labels.technologies}
                     </p>
                     <div className="flex flex-wrap gap-1">
@@ -173,7 +177,7 @@ export function ProjectDetailModal({
                 {/* Gallery grid */}
                 {project.gallery && project.gallery.length > 0 && (
                   <div className="mt-6">
-                    <p className="text-muted-foreground mb-2 text-xs font-medium uppercase tracking-wider">
+                    <p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
                       {labels.gallery}
                     </p>
                     <div className="grid grid-cols-2 gap-2">

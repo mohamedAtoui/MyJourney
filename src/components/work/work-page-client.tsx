@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { BlurFade } from "@/components/ui/blur-fade";
 import { ProjectDetailModal } from "@/components/work/project-detail-modal";
@@ -29,6 +29,7 @@ export function WorkPageClient({
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null,
   );
+  const projectTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const filteredProjects = activeCategory
     ? projects.filter((p) => p.categories?.includes(activeCategory))
@@ -46,8 +47,9 @@ export function WorkPageClient({
     <>
       {/* Filter bar */}
       <BlurFade delay={BLUR_FADE_DELAY * 3}>
-        <div className="mb-6 flex flex-nowrap gap-2 overflow-x-auto pb-2 scrollbar-none">
+        <div className="scrollbar-none mb-6 flex flex-nowrap gap-2 overflow-x-auto pb-2">
           <button
+            aria-pressed={activeCategory === null}
             onClick={() => setActiveCategory(null)}
             className={cn(
               "shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors",
@@ -61,6 +63,7 @@ export function WorkPageClient({
           {categories.map((cat) => (
             <button
               key={cat}
+              aria-pressed={activeCategory === cat}
               onClick={() =>
                 setActiveCategory(activeCategory === cat ? null : cat)
               }
@@ -81,10 +84,16 @@ export function WorkPageClient({
       {filteredProjects.length > 0 ? (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project, idx) => (
-            <BlurFade key={project.slug} delay={BLUR_FADE_DELAY * 4 + idx * BLUR_FADE_DELAY}>
+            <BlurFade
+              key={project.slug}
+              delay={BLUR_FADE_DELAY * 4 + idx * BLUR_FADE_DELAY}
+            >
               <WorkProjectCard
                 project={project}
-                onClick={() => setSelectedProject(project)}
+                onClick={(event) => {
+                  projectTriggerRef.current = event.currentTarget;
+                  setSelectedProject(project);
+                }}
               />
             </BlurFade>
           ))}
@@ -102,6 +111,7 @@ export function WorkPageClient({
         onOpenChange={(open) => {
           if (!open) setSelectedProject(null);
         }}
+        onCloseAutoFocus={() => projectTriggerRef.current?.focus()}
         labels={{
           technologies: labels.technologies,
           gallery: labels.gallery,
