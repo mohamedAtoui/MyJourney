@@ -33,7 +33,7 @@ Blog posts are MDX under `content/blog/<locale>/`. Site-wide config (URL, avatar
 The CV is built from LaTeX. Edit `mycvs/Mohamed_Atoui_CV.tex`, then:
 
 ```bash
-cd mycvs && xelatex Mohamed_Atoui_CV.tex
+cd mycvs && pdflatex Mohamed_Atoui_CV.tex
 ```
 
 Copy the resulting PDF to `public/Mohamed_Atoui_CV.pdf` — that is the file the site serves.
